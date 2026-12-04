@@ -100,10 +100,12 @@ export function runSteps(state, controlsFn, count) {
 }
 
 function placeBeside(state, planet) {
+  // Sunward of the planet, so the camera has room and the ship is
+  // never pushed against a world edge or under the top bar.
   const { sun } = state.system;
-  const away = Math.atan2(planet.y - sun.y, planet.x - sun.x);
-  state.ship.x = planet.x + Math.cos(away) * (planet.radius + 100);
-  state.ship.y = planet.y + Math.sin(away) * (planet.radius + 100);
+  const toward = Math.atan2(sun.y - planet.y, sun.x - planet.x);
+  state.ship.x = planet.x + Math.cos(toward) * (planet.radius + 100);
+  state.ship.y = planet.y + Math.sin(toward) * (planet.radius + 100);
   state.ship.vx = 0;
   state.ship.vy = 0;
   state.ship.heading = Math.atan2(planet.y - state.ship.y, planet.x - state.ship.x);
