@@ -1,0 +1,242 @@
+/* Starfall Survey — all styling: page and canvas sizing, the HUD
+   bars and log colours, the panels, the buttons, the stats grid. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #04060c;
+  color: #e8ecf4;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: #05070f;
+}
+
+/* ------------------------------------------------------------ HUD top bar */
+#hud-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 14px;
+  background: linear-gradient(rgba(4, 7, 14, 0.88), rgba(4, 7, 14, 0.55) 80%, transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gauge { display: flex; align-items: center; gap: 7px; }
+.gauge-label { font-size: 11px; letter-spacing: 0.12em; color: #9aa7bd; }
+.bar {
+  width: 130px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bar-fill { height: 100%; transition: width 0.15s linear; }
+.bar-fill.fuel { background: #e8b64c; }
+.bar-fill.hull { background: #7ddc8a; }
+.bar-fill.low { background: #ff5a5a; }
+.gauge-value { font-size: 12px; min-width: 36px; }
+
+.readout { display: flex; flex-direction: column; line-height: 1.1; }
+.readout-label { font-size: 10px; letter-spacing: 0.12em; color: #9aa7bd; }
+.readout span:last-child { font-size: 16px; font-weight: 600; }
+#time-text.low { color: #ff5a5a; }
+
+.target {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #ffd97a;
+  text-align: right;
+  max-width: 340px;
+}
+
+/* --------------------------------------------------------- discovery log */
+#log-panel {
+  position: absolute;
+  top: 54px;
+  right: 12px;
+  width: 308px;
+  background: rgba(8, 12, 24, 0.72);
+  border: 1px solid rgba(180, 200, 235, 0.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+  z-index: 3;
+  pointer-events: none;
+}
+#log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #9aa7bd;
+}
+#log-list { margin: 0; padding: 0; list-style: none; }
+#log-list li {
+  font-size: 12px;
+  line-height: 1.35;
+  padding: 3px 0 3px 18px;
+  position: relative;
+  color: #e8ecf4;
+}
+#log-list li::before { position: absolute; left: 0; }
+#log-list li.log-info::before { content: "·"; color: #9aa7bd; }
+#log-list li.log-good { color: #a9e8b4; }
+#log-list li.log-good::before { content: "✓"; color: #7ddc8a; }
+#log-list li.log-warn { color: #ffd9a0; }
+#log-list li.log-warn::before { content: "⚠"; color: #ffb347; }
+#log-list li.log-bad { color: #ffb3b3; }
+#log-list li.log-bad::before { content: "✕"; color: #ff5a5a; }
+#log-list li.log-beacon { color: #ff9ec7; font-weight: 700; }
+#log-list li.log-beacon::before { content: "◆"; color: #ff5fa2; }
+
+/* ------------------------------------------------------------------ toast */
+#toast {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8, 12, 24, 0.85);
+  border: 1px solid rgba(232, 182, 76, 0.6);
+  color: #ffd97a;
+  font-size: 15px;
+  padding: 9px 18px;
+  border-radius: 20px;
+  z-index: 4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------- hint */
+#hint {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #9aa7bd;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------- panels */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(6, 10, 20, 0.88) 0%, rgba(4, 6, 12, 0.94) 100%);
+  z-index: 5;
+  padding: 30px 90px;
+}
+.panel.hidden, .hidden { display: none !important; }
+
+.panel h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 54px;
+  letter-spacing: 0.1em;
+  color: #ffd97a;
+}
+#end-title.win { color: #7ddc8a; }
+#end-title.lose { color: #ff5a5a; }
+
+.tribar { display: flex; gap: 4px; margin: 14px 0; }
+.tribar span { display: block; width: 90px; height: 5px; }
+.tribar span:nth-child(1) { background: #e8b64c; }
+.tribar span:nth-child(2) { background: #59d8e8; }
+.tribar span:nth-child(3) { background: #ff5fa2; }
+
+.tagline {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #9aa7bd;
+}
+.intro {
+  max-width: 760px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #e8ecf4;
+  margin: 0 0 18px;
+}
+.columns {
+  display: flex;
+  gap: 48px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+.columns h2 {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #e8b64c;
+  margin: 0 0 8px;
+}
+.columns ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; }
+.columns li { margin-bottom: 4px; }
+.worlds { list-style: none; padding-left: 0; }
+.conditions { font-size: 13px; line-height: 1.5; margin: 10px 0 0; }
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 13px 34px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  margin: 4px 6px;
+}
+.btn.primary { background: #e8b64c; color: #1a1405; }
+.btn.primary:hover { background: #ffd97a; }
+.btn.ghost { background: transparent; color: #e8ecf4; border-color: rgba(232, 236, 244, 0.5); }
+.btn.ghost:hover { border-color: #e8ecf4; }
+.btn:focus-visible { outline: 3px solid #59d8e8; outline-offset: 2px; }
+
+.footer { margin: 16px 0 0; font-size: 12px; color: #9aa7bd; }
+
+/* ------------------------------------------------------------- stats grid */
+.stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 28px;
+  text-align: left;
+  font-size: 15px;
+  margin: 0 0 20px;
+}
+.stats dt { color: #9aa7bd; }
+.stats dd { margin: 0; font-weight: 600; text-align: right; }
+
+/* ------------------------------------------------------- screen-reader line */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — survey the Vireo Reach</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Starfall Survey: fly the survey ship SSV Kestrel, chart seven worlds and find the lost beacon"></canvas>
+
+  <header id="hud-top">
+    <div class="gauge">
+      <span class="gauge-label">FUEL</span>
+      <div class="bar"><div id="fuel-bar" class="bar-fill fuel"></div></div>
+      <span id="fuel-text" class="gauge-value">100%</span>
+    </div>
+    <div class="gauge">
+      <span class="gauge-label">HULL</span>
+      <div class="bar"><div id="hull-bar" class="bar-fill hull"></div></div>
+      <span id="hull-text" class="gauge-value">100%</span>
+    </div>
+    <div class="readout"><span class="readout-label">TIME</span><span id="time-text">8:00</span></div>
+    <div class="readout"><span class="readout-label">SURVEY</span><span id="survey-text">0/7</span></div>
+    <div class="readout"><span class="readout-label">CREDITS</span><span id="credits-text">0 cr</span></div>
+    <div id="target-text" class="target">NO TARGET — CLICK THE MAP TO SET A COURSE</div>
+  </header>
+
+  <aside id="log-panel" aria-label="Discovery log">
+    <h2>DISCOVERY LOG</h2>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <div id="toast" class="hidden" role="status"></div>
+  <div id="hint">W / ↑ thrust &nbsp;·&nbsp; A D / ← → steer &nbsp;·&nbsp; S / ↓ brake &nbsp;·&nbsp; E / Space scan &nbsp;·&nbsp; Click map to navigate &nbsp;·&nbsp; P pause &nbsp;·&nbsp; R restart &nbsp;·&nbsp; M mute</div>
+
+  <section id="title-panel" class="panel">
+    <h1>STARFALL SURVEY</h1>
+    <div class="tribar"><span></span><span></span><span></span></div>
+    <p class="tagline">SEVEN WORLDS · ONE LOST BEACON · EIGHT MINUTES OF FUEL AND NERVE</p>
+    <p class="intro">You fly the survey ship <strong>SSV Kestrel</strong> across the Vireo Reach, a
+      star system no crew has ever charted. Map all seven of its worlds, follow the
+      anomaly signals each survey shakes loose, and dig the lost beacon out of the
+      dark world Hollow — before the eight-minute mission window closes or the tank
+      runs dry.</p>
+    <div class="columns">
+      <div>
+        <h2>THE BRIEFING</h2>
+        <ul>
+          <li><strong>Fly</strong> — thrust, steer and brake; click the map and the Kestrel steers herself.</li>
+          <li><strong>Scan</strong> — hold E near a world to chart it. Surveys pay fuel and time.</li>
+          <li><strong>Follow signals</strong> — each survey reveals an anomaly nearby. Chart all three.</li>
+          <li><strong>Refuel</strong> — dock slow at Harborlight Station or depots K-2 and K-7.</li>
+          <li><strong>Survive</strong> — mind the fuel, the clock, the hull and the solar flares.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>THE WORLDS</h2>
+        <ul class="worlds">
+          <li>Tethys Minor — cracked rock</li>
+          <li>Brine — ocean world</li>
+          <li>Emberfall — volcanic world</li>
+          <li>Gossamer — ringed gas giant</li>
+          <li>Pale — ice world</li>
+          <li>Thicket — jungle world</li>
+          <li>Hollow — dark world, the beacon</li>
+        </ul>
+        <p class="conditions"><strong>Win:</strong> survey all seven worlds and find the beacon.<br>
+        <strong>Lose:</strong> fuel empty, hull gone, or the window closes.</p>
+      </div>
+    </div>
+    <button id="launch-btn" class="btn primary" type="button">LAUNCH SURVEY</button>
+    <p class="footer">A procedurally built system — seed 20261204. Every run is the same Reach, every route is yours.</p>
+  </section>
+
+  <section id="pause-panel" class="panel hidden">
+    <h1>PAUSED</h1>
+    <div class="tribar"><span></span><span></span><span></span></div>
+    <p class="intro">The Kestrel holds position. The mission clock is waiting.</p>
+    <button id="resume-btn" class="btn primary" type="button">RESUME</button>
+    <button id="restart-btn" class="btn ghost" type="button">RESTART MISSION</button>
+  </section>
+
+  <section id="end-panel" class="panel hidden">
+    <h1 id="end-title">SURVEY COMPLETE</h1>
+    <div class="tribar"><span></span><span></span><span></span></div>
+    <p id="end-sub" class="intro"></p>
+    <dl id="end-stats" class="stats"></dl>
+    <button id="end-replay" class="btn primary" type="button">FLY AGAIN</button>
+    <button id="end-menu" class="btn ghost" type="button">BACK TO TITLE</button>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
